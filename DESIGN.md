@@ -221,6 +221,7 @@ The current application-level diary entry structure is:
 - updatedAt
 
 The content field currently stores either plain text or a serialized Tiptap document.
+The mood field stores one or more moods as a comma-separated string. It supports both predefined and user-entered custom moods.
 
 The database stores the complete diary entry as encrypted data rather than storing the individual diary fields as readable database columns.
 
@@ -329,6 +330,27 @@ The diary editor supports:
 - Saving.
 - Editing.
 - Cancelling edits.
+
+### 7.1.1 Mood Tracking
+
+Each diary entry supports multiple moods.
+
+- Users can select multiple predefined moods.
+- Users can add multiple custom moods using free-text input.
+- Users can remove individual selected moods.
+- The Feelings Wheel is available as an external reference:
+  https://www.feelingswheel.com/
+- Existing single-mood entries remain compatible.
+
+Storage:
+
+- Moods are stored in the existing `mood` database field.
+- Multiple moods are currently stored as a comma-separated string.
+- No separate mood table or database migration is required.
+
+Limitation:
+
+- Custom mood names containing commas are not reliably supported.
 
 ## 7.2 Rich-text functionality
 

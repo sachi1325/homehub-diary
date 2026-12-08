@@ -82,7 +82,28 @@ Legacy plain-text content is also supported by the content-reading helper.
 
 **Tested:** Basic rich-text toolbar functionality and saving entries.
 
-### 3.4 Calendar
+### 3.4 Multiple Mood Tracking
+
+Status: Implemented and tested.
+
+- [x] Select multiple predefined moods.
+- [x] Add multiple custom moods.
+- [x] Remove individual selected moods.
+- [x] Feelings Wheel external reference link.
+- [x] Save and reload multiple moods.
+- [x] Preserve moods when editing existing entries.
+- [x] Maintain compatibility with existing single-mood entries.
+- [x] No database migration required.
+
+Storage format:
+
+- Comma-separated string in the existing `mood` field.
+
+Known limitation:
+
+- Custom mood names containing commas are not reliably supported.
+
+### 3.5 Calendar
 
 - Display monthly calendar.
 - Navigate between months.
@@ -93,7 +114,7 @@ Legacy plain-text content is also supported by the content-reading helper.
 
 **Tested:** Calendar navigation and date selection.
 
-### 3.5 Dashboard
+### 3.6 Dashboard
 
 - Display total diary entry count.
 - Display the five most recent entries.
@@ -101,7 +122,7 @@ Legacy plain-text content is also supported by the content-reading helper.
 
 **Tested:** Dashboard displays saved entries.
 
-### 3.6 All Entries
+### 3.7 All Entries
 
 - Display diary entries in a paginated list.
 - Show five entries per page.
@@ -111,7 +132,7 @@ Legacy plain-text content is also supported by the content-reading helper.
 
 **Known limitation:** The backend query currently orders records by entry ID descending. UUID ordering is not chronological. Proper chronological database ordering and pagination should be addressed in future work.
 
-### 3.7 JSON Export
+### 3.8 JSON Export
 
 - Export diary entries as readable JSON.
 - Export decrypted entry content.
@@ -131,7 +152,7 @@ This is a diary-entry export, not a complete encrypted profile backup.
 
 **Tested:** Export functionality.
 
-### 3.8 JSON Import
+### 3.9 JSON Import
 
 - Select a JSON export file.
 - Validate the export format identifier and version.

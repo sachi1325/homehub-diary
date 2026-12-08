@@ -226,6 +226,25 @@ Tiptap JSON is serialized and stored inside the encrypted entry content.
 
 Plain-text content is also supported.
 
+### Multiple Mood Tracking
+
+Implemented in `src/components/DiaryEditor.tsx`.
+
+- Multiple predefined moods can be selected using checkboxes.
+- Users can add custom moods through free-text input.
+- Individual moods can be removed.
+- Feelings Wheel link:
+  https://www.feelingswheel.com/
+- Moods are saved as a comma-separated string in the existing
+  database `mood` field.
+- Existing single-mood entries remain compatible.
+- Editing and reopening entries preserves mood selections.
+- No database migration was required.
+
+Known limitation:
+
+- Custom mood names containing commas are not reliably supported.
+
 ### Loading entries
 
 The application currently loads entries in batches of 100 after profile unlock.
